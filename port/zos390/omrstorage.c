@@ -67,11 +67,12 @@
  *
  * @params[in] numBytes Number of bytes to be allocated
  * @params[in] subpool subpool number to be used
+ * @params[in] executable non-zero to request EXECUTABLE=YES, zero to request EXECUTABLE=NO
  *
  * @return pointer to memory allocated, NULL on failure.
  */
 void *
-omrallocate_1M_pageable_pages_below_bar(long *numBytes, int *subpool)
+omrallocate_1M_pageable_pages_below_bar(long *numBytes, int *subpool, int *executable)
 {
 	long length;
 	long sp;
@@ -81,9 +82,15 @@ omrallocate_1M_pageable_pages_below_bar(long *numBytes, int *subpool)
 	length = *numBytes;
 	sp = *subpool;
 
-	__asm(" STORAGE OBTAIN,COND=YES,LOC=(31,PAGEFRAMESIZE1MB),"\
-			"LENGTH=(%2),RTCD=(%0),ADDR=(%1),SP=(%3)"\
-			:"=r"(rc),"=r"(addr):"r"(length),"r"(sp));
+	if (0 != *executable) {
+		__asm(" STORAGE OBTAIN,COND=YES,LOC=(31,PAGEFRAMESIZE1MB),"\
+				"LENGTH=(%2),RTCD=(%0),ADDR=(%1),SP=(%3),EXECUTABLE=YES"\
+				:"=r"(rc),"=r"(addr):"r"(length),"r"(sp));
+	} else {
+		__asm(" STORAGE OBTAIN,COND=YES,LOC=(31,PAGEFRAMESIZE1MB),"\
+				"LENGTH=(%2),RTCD=(%0),ADDR=(%1),SP=(%3),EXECUTABLE=NO"\
+				:"=r"(rc),"=r"(addr):"r"(length),"r"(sp));
+	}
 
 	if (0 == rc) {
 		return (void *)addr;
@@ -101,11 +108,12 @@ omrallocate_1M_pageable_pages_below_bar(long *numBytes, int *subpool)
  *
  * @params[in] numBytes Number of bytes to be allocated
  * @params[in] subpool subpool number to be used
+ * @params[in] executable non-zero to request EXECUTABLE=YES, zero to request EXECUTABLE=NO
  *
  * @return pointer to memory allocated, NULL on failure. Returned value is guaranteed to be page aligned.
  */
 void *
-omrallocate_4K_pages_below_bar(long *numBytes, int *subpool)
+omrallocate_4K_pages_below_bar(long *numBytes, int *subpool, int *executable)
 {
 	long length;
 	long sp;
@@ -115,9 +123,15 @@ omrallocate_4K_pages_below_bar(long *numBytes, int *subpool)
 	length = *numBytes;
 	sp = *subpool;
 
-	__asm(" STORAGE OBTAIN,COND=YES,LOC=(31,64),BNDRY=PAGE,"\
-			"LENGTH=(%2),RTCD=(%0),ADDR=(%1),SP=(%3)"\
-			:"=r"(rc),"=r"(addr):"r"(length),"r"(sp));
+	if (0 != *executable) {
+		__asm(" STORAGE OBTAIN,COND=YES,LOC=(31,64),BNDRY=PAGE,"\
+				"LENGTH=(%2),RTCD=(%0),ADDR=(%1),SP=(%3),EXECUTABLE=YES"\
+				:"=r"(rc),"=r"(addr):"r"(length),"r"(sp));
+	} else {
+		__asm(" STORAGE OBTAIN,COND=YES,LOC=(31,64),BNDRY=PAGE,"\
+				"LENGTH=(%2),RTCD=(%0),ADDR=(%1),SP=(%3),EXECUTABLE=NO"\
+				:"=r"(rc),"=r"(addr):"r"(length),"r"(sp));
+	}
 
 	if (0 == rc) {
 		return (void *)addr;

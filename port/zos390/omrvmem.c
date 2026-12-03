@@ -100,13 +100,17 @@ uintptr_t Get_Large_Pageable_Pages_Supported();
 #pragma map(Pgser_Release,"PGSERRM")
 intptr_t Pgser_Release(void *address, int byteAmount);
 
-/* omrvmem_support_below_bar_[31|64].s */
+/* omrvmem_support_below_bar_[31|64].s
+ * executable: non-zero requests EXECUTABLE=YES on STORAGE OBTAIN, zero requests EXECUTABLE=NO.
+ */
 #pragma linkage(omrallocate_1M_pageable_pages_below_bar,OS_NOSTACK)
-void *omrallocate_1M_pageable_pages_below_bar(long numBytes, int subpool);
+void *omrallocate_1M_pageable_pages_below_bar(long numBytes, int subpool, int executable);
 
-/* omrvmem_support_below_bar_[31|64].s */
+/* omrvmem_support_below_bar_[31|64].s
+ * executable: non-zero requests EXECUTABLE=YES on STORAGE OBTAIN, zero requests EXECUTABLE=NO.
+ */
 #pragma linkage(omrallocate_4K_pages_below_bar,OS_NOSTACK)
-void *omrallocate_4K_pages_below_bar(long numBytes, int subpool);
+void *omrallocate_4K_pages_below_bar(long numBytes, int subpool, int executable);
 
 /* omrvmem_support_below_bar_[31|64].s */
 #pragma linkage(omrfree_memory_below_bar,OS_NOSTACK)
@@ -494,7 +498,7 @@ default_pageSize_reserve_low_memory(struct OMRPortLibrary *portLibrary, uintptr_
 		/* No need to make byteAmount pagesize (=4K) aligned, as the caller omrvmem_reserve_memory_ex() already ensures that */
 		allocSize = byteAmount;
 		Trc_PRT_vmem_default_reserve_low_using_4K_pages_below_bar(byteAmount);
-		ptr = omrallocate_4K_pages_below_bar(allocSize, OMRPORT_VMEM_SUBPOOL);
+		ptr = omrallocate_4K_pages_below_bar(allocSize, OMRPORT_VMEM_SUBPOOL, OMR_ARE_ANY_BITS_SET(mode, OMRPORT_VMEM_MEMORY_MODE_EXECUTE));
 		allocator = OMRPORT_VMEM_RESERVE_USED_J9ALLOCATE_4K_PAGES_BELOW_BAR;
 	} else {
 		/* malloc31 is not guaranteed to be 4k aligned.  So align to 4k.  Add an extra uintptr_t to store the original
@@ -544,13 +548,14 @@ reserve1MPageableBelowBar(struct OMRPortLibrary *portLibrary, J9PortVmemIdentifi
 	void *ptr = NULL;
 	uintptr_t actualSize = byteAmount;
 	uintptr_t allocator = OMRPORT_VMEM_RESERVE_USED_INVALID;
+	int executable = OMR_ARE_ANY_BITS_SET(mode, OMRPORT_VMEM_MEMORY_MODE_EXECUTE);
 
 	Trc_PRT_vmem_reserve1MPageableBelowBar_Entry(byteAmount);
 
 	LP_DEBUG_PRINTF2("\t reserve1MPageableBelowBar mode = 0x%zx, byteAmount = 0x%zx\n", mode, byteAmount);
 	LP_DEBUG_PRINTF1("\t reserve1MPageableBelowBar calling omrallocate_1M_pageable_pages_below_bar(0x%x bytes)\n", byteAmount);
 
-	ptr = omrallocate_1M_pageable_pages_below_bar(byteAmount, OMRPORT_VMEM_SUBPOOL);
+	ptr = omrallocate_1M_pageable_pages_below_bar(byteAmount, OMRPORT_VMEM_SUBPOOL, executable);
 
 	LP_DEBUG_PRINTF2("\t omrallocate_1M_pageable_pages_below_bar(0x%x bytes) returned 0x%zx\n", byteAmount, ptr);
 
@@ -870,7 +875,7 @@ default_pageSize_reserve_memory(struct OMRPortLibrary *portLibrary, uintptr_t by
 #else /* defined(OMR_ENV_DATA64) */
 		/* No need to make byteAmount pagesize (=4K) aligned, as the caller omrvmem_reserve_memory_ex() already ensures that */
 		Trc_PRT_vmem_default_reserve_using_4K_pages_below_bar(byteAmount);
-		ptr = omrallocate_4K_pages_below_bar(allocSize, OMRPORT_VMEM_SUBPOOL);
+		ptr = omrallocate_4K_pages_below_bar(allocSize, OMRPORT_VMEM_SUBPOOL, OMR_ARE_ANY_BITS_SET(mode, OMRPORT_VMEM_MEMORY_MODE_EXECUTE));
 		allocator = OMRPORT_VMEM_RESERVE_USED_J9ALLOCATE_4K_PAGES_BELOW_BAR;
 #endif /* defined(OMR_ENV_DATA64) */
 		if (NULL != ptr) {
