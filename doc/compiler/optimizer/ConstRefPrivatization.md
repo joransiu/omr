@@ -23,7 +23,7 @@ SPDX-License-Identifier: EPL-2.0 OR Apache-2.0 OR GPL-2.0-only WITH Classpath-ex
 
 ## Motivation
 
-Constant propagation for const refs can, by itself, hurt performance. Consider code that loads a reference-typed static final field, stores the reference into an auto, and then repeatedly uses the auto. For *n* uses at runtime, this requires *n*+1 loads and a store — but GRA has an opportunity to move the auto into a register, in which case only a single load is required to cover all of the uses. With const refs, propagating the constant would prevent GRA from taking effect, requiring at least *n* loads at runtime.
+Constant propagation for const refs can, by itself, hurt performance. Consider code that loads a reference-typed static final field, stores the reference into an auto, and then repeatedly uses the auto. For *n* uses at runtime, this requires *n*+1 loads and a store - but GRA has an opportunity to move the auto into a register, in which case only a single load is required to cover all of the uses. With const refs, propagating the constant would prevent GRA from taking effect, requiring at least *n* loads at runtime.
 
 The goal of this pass is to allow and encourage constant propagation until very late in the compilation without regressing the quality of the generated code. The overall strategy involves the following steps:
 

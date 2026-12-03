@@ -442,7 +442,7 @@ public:
      * usable by SIMD masking operations. The behaviour of this function changes based on whether AVX-512 mask
      * registers are supported by the target platform.
      *
-     * - **On AVX-512 targets:** Produces a hardware mask register (`k1`–`k7`) using `VPMOV*2M` instructions.
+     * - **On AVX-512 targets:** Produces a hardware mask register (`k1`-`k7`) using `VPMOV*2M` instructions.
      * - **On non-AVX-512 targets:** Produces a vector register with each lane containing all bits set to either zero /
      * one.
      *

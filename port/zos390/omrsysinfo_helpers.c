@@ -40,7 +40,7 @@
 #include "ut_omrport.h"
 
 
-/* Reduce general CP capacity to reflect Java’s preference for zIIP execution.
+/* Reduce general CP capacity to reflect Java's preference for zIIP execution.
  * Java workloads are zIIP-eligible and will consume zIIP capacity ahead of
  * general CP capacity when available. Since zIIP usage is typically preferred
  * for Java workloads, we scale down the effective GCP capacity accordingly.

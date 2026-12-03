@@ -80,7 +80,7 @@ This method is cold
 
 There could be multiple methods in one log file. Each compilation starts with `=======>`. `=======>` can be used as an
 eye catcher to search other compilations in the same log file. Or `<compile` XML tag can be used as an eye catcher.
-Another eye catcher is `“This method is”` that indicates the hotness level.
+Another eye catcher is `"This method is"` that indicates the hotness level.
 
 ```
         +------------- Byte Code Index

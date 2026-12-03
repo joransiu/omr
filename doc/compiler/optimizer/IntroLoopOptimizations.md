@@ -99,7 +99,7 @@ if (i< 15) {
   while (i<15)
 }
 ```
-If it is a while-do loop, we hoist the first “if” test that controls whether we enter the loop outside the loop. If it is
+If it is a while-do loop, we hoist the first "if" test that controls whether we enter the loop outside the loop. If it is
 true, we fall into the loop preheader block and then execute the body of the loop. We will [clone that condition](https://github.com/eclipse-omr/omr/blob/ef9fafc24998865bc4041ad56cc17b2b4c1f210c/compiler/optimizer/LoopCanonicalizer.cpp#L817-L845)
 so that we check it at the end of the loop as well. This is how a while-do loop is converted into a do-while loop by
 checking the condition outside the loop.

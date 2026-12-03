@@ -447,7 +447,7 @@ calculateProcessCpuLoad(OMR_VMThread *vmThread, OMRSysInfoProcessCpuTime const *
 #if defined(J9ZOS390)
 			OMRPORT_ACCESS_FROM_OMRVMTHREAD(vmThread);
 			/* On z/OS, we use the scaled CPU count to reflect the effective gain
-			 * of SMT‑2 and GCPs.
+			 * of SMT-2 and GCPs.
 			 * See retrieveCPUCapacity() in zos390/omrsysinfo_helpers.c for details.
 			 */
 			int32_t ret = omrsysinfo_get_CPU_capacity(&numberOfCpus);

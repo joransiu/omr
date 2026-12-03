@@ -3293,7 +3293,7 @@ TEST(PortSysinfoTest, sysinfo_test_get_all_diskstats_basic)
 		fclose(devfp);
 	}
 	if (0 == maxMajorNum) {
-		/* /proc/devices unreadable or empty — fall back to the theoretical
+		/* /proc/devices unreadable or empty - fall back to the theoretical
 		 * kernel maximum: major numbers are 12 bits wide (MINORBITS=20).
 		 */
 		maxMajorNum = (1U << 12) - 1;

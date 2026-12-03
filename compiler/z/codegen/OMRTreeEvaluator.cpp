@@ -2205,7 +2205,7 @@ TR::Register *OMR::Z::TreeEvaluator::mcompressEvaluator(TR::Node *node, TR::Code
     // Initialize the result register to all 1 bits.
     generateVRIaInstruction(cg, TR::InstOpCode::VGBM, node, resultReg, 0xffff, 0);
 
-    // VSRLB derives the shift count from bits 1–4 of the 7th byte in the third operand,
+    // VSRLB derives the shift count from bits 1-4 of the 7th byte in the third operand,
     // which effectively divides the 7th byte value by 8 to determine the byte shift amount.
     // The destination register is initialized to all ones; right-shifting it inserts
     // zeros equal to the number of ones present in the lower half of the source register.

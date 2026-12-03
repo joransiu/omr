@@ -2377,7 +2377,7 @@ private:
     /**
      * @brief
      *     Finds an existing Logger associated with the specified log file name across all
-     *     AOT and JIT command‑line options and option sets. If a matching Logger has already
+     *     AOT and JIT command-line options and option sets. If a matching Logger has already
      *     been created, the function returns a pointer to it; otherwise, it returns NULL.
      *     The lookup searches both AOT and JIT option sets in that order. This function will
      *     not create new Logger instances.
